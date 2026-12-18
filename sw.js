@@ -1,4 +1,4 @@
-const VERSION='v8';
+const VERSION='v9';
 const C='valbrume-'+VERSION;
 const F=['.', 'index.html', 'manifest.webmanifest', 'icon.svg'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(C);await Promise.all(F.map(async u=>{const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(u,r)}));await self.skipWaiting()})()));
